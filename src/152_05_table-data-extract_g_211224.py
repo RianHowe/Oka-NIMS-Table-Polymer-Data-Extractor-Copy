@@ -57,12 +57,13 @@ def main():
 def edit_input(INPUT, INPUT_2):
     INPUT_MERGE = []
     a = -1
-    for i, x in enumerate(INPUT):
+    for i, x in enumerate(INPUT): #adds tages from bioes files to corresponding row in dat file
         if x[-1].startswith("((supple))"): X = ["_", "_", "_"]
         else:
             a += 1
             X = INPUT_2[a][1:]
         INPUT[i].extend(X)
+        #if i == 5: print(INPUT[i])
 
     DATA, PTAG, DATA_TABLE, PTAG_TABLE, X, A = [], [], [], [], [], []
     fname2, tlabel2 = "", ""
@@ -105,6 +106,7 @@ def modify_tag(DATA, PTAG):
             for k, ptag in enumerate(table):
                 if ptag == "_": continue
                 btag = DATA[i][j][k][5]
+                #print(DATA[i][j][k],btag)
                 if ptag == "S" and btag == "S": PTAG2[i][j][k] = "O"                       # Tag modify 1
 
             row_max, thead, cnts1, cnts2, CNTS1_CHECK, CNTS2_CHECK = -1, 0, 0, 0, [], []
@@ -128,6 +130,7 @@ def modify_tag(DATA, PTAG):
                             if not X in CNTS2_CHECK:
                                 cnts2 += 1
                                 CNTS2_CHECK.append(X)
+								
             cnt_k = -1
             for k, ptag in enumerate(table):
                 if ptag == "_": continue
@@ -139,7 +142,7 @@ def modify_tag(DATA, PTAG):
                     X = [row, col]
                     if cnts1 > 0 or cnts2 > 0:
                         if cnts1 >= cnts2:
-                            # print("cnts1, row_max - thead, row_max, thead", cnts1, row_max - thead, row_max, thead)
+                            #print("cnts1, row_max - thead, row_max, thead", cnts1, row_max - thead, row_max, thead)
                             if col == 1:
                                 if cnts1 >= (row_max - thead) * 0.3: PTAG2[i][j][k] = "S"    # Tag modify 2 (Over 30 % in a column)
                             elif col == 2: PTAG2[i][j][k] = "O"                              # Tag modify 3 (Select column 1 or 2)
@@ -241,7 +244,10 @@ def supplemental_data(ADDRESS, DATA, i, j, k, thead):
 def merge_data(DATA, PTAG2):
     for i, paper in enumerate(PTAG2):
         for j, table in enumerate(paper):
-            for k, ptag in enumerate(table): DATA[i][j][k].insert(-2, ptag)        # Add PTAG2
+            for k, ptag in enumerate(table): 
+                #print("before :", DATA[i][j][k])
+                DATA[i][j][k].insert(-2, ptag)   # Add PTAG2
+                #print("after :", DATA[i][j][k])
 
     return DATA
 

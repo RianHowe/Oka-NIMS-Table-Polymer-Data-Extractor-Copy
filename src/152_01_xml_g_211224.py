@@ -27,12 +27,16 @@ def main():
 
 
     # Main
-    INFNAME = file_list(indir, EXT=[".xml", ".XML"])                                                      # def
+    INFNAME = file_list(indir, EXT=[".xml", ".XML"])                                                       # def
 
     for i, infname in enumerate(INFNAME):
+        outfname = infname[:-4] + ".tsv"
+        if os.path.exists(os.path.join(outdir, outfname)):      #check if tsv file already exists for input xml file, skips if correct.
+            print(i, "\t", infname, " already processed")
+            continue
         # if i + 1 > 1: break
         # if not "acs.macromol.6b02504" in infname: continue
-        print(i + 1, "\t", infname)
+        print(i, "\t", infname)
 
         publisher = judge_publisher(infname)                                                              # def
         if publisher == -1: continue

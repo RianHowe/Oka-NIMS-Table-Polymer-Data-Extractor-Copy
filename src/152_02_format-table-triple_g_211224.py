@@ -38,7 +38,7 @@ def main():
         if TRIPLE_PAPER != []: TRIPLE_ALL.append(TRIPLE_PAPER)
 
 
-        if (i + 1) % 10000 == 0:
+        if (i + 1) % 500 == 0:
             cntoutput += 1
             edit_and_output(TRIPLE_ALL, cntoutput, outdir, src_1)                                     # def
             TRIPLE_ALL = []
@@ -171,9 +171,8 @@ def edit_for_output(OUTPUT):
             OUTPUT_1.append("")
             OUTPUT_2.append("")
 
-    del OUTPUT_1[-1]
-    del OUTPUT_2[-1]
-
+            del OUTPUT_1[-1] #rjh256 - indented to remove trailing "" for each table as this adds blank lines in bioes/dat files
+            del OUTPUT_2[-1]
     return OUTPUT_1, OUTPUT_2
 
 

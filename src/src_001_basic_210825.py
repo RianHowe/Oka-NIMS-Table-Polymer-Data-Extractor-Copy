@@ -36,7 +36,8 @@ def edit_for_output(HEADER, OUTPUT):
 
 def output(outfname, OUTPUT):
     with open(outfname, "w", encoding = "utf-8") as outf:
-        for x in OUTPUT: print(x, file = outf)
+        for x in OUTPUT[:-1]: print(x, file = outf)
+        print(OUTPUT[-1], file = outf, end = "") #rjh - removes newline from end of document which caused bugs
 
 
 
